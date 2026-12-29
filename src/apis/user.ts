@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+import type { ServiceResponse } from './common'
 
 // 请求参数：username 和 password（注册/登录共用）
 interface RegisterData {
@@ -14,13 +15,6 @@ export const registerAPI = (data: RegisterData) => {
   return request.post('/h5/user/register', data)
 }
 
-// 定义后端响应类型
-interface ServiceLoginResponse {
-  code: number
-  message: string
-  data: LoginResponse // 注意：data 嵌套 LoginResponse
-}
-
 // 登录接口核心数据
 interface LoginResponse {
   token: string
@@ -30,6 +24,6 @@ interface LoginResponse {
 }
 
 // 用户登录接口
-export const loginAPI = (data: RegisterData): Promise<ServiceLoginResponse> => {
-  return request.post<any, ServiceLoginResponse>('/h5/user/login', data)
+export const loginAPI = (data: RegisterData): Promise<ServiceResponse<LoginResponse>> => {
+  return request.post<any, ServiceResponse<LoginResponse>>('/h5/user/login', data)
 }

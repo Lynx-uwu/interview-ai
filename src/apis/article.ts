@@ -1,0 +1,48 @@
+import request from '@/utils/request'
+import type { ServiceResponse } from './common'
+
+// 获取面经列表参数
+export interface ArticlesParams {
+  current?: number
+  keyWord?: string
+  pageSize?: number
+  sorter?: string
+  stem?: string
+}
+
+// 获取面经列表返回数据
+export interface ArticlesResponse {
+  current: number
+  pageSize: number
+  pageTotal: number
+  rows: ArticleRowItem[] // 文章列表
+  total: number
+}
+
+// 文章列表项
+export interface ArticleRowItem {
+  id: string
+  avatar: string
+  collectFlag: number
+  content: string
+  createdAt: string
+  creator: string
+  likeCount: number
+  likeFlag: number
+  stem: string
+  views: number
+}
+
+// 文章列表接口
+export const getArticlesAPI = (
+  params: ArticlesParams,
+): Promise<ServiceResponse<ArticlesResponse>> => {
+  return request.get('/h5/interview/query', {
+    // 接口文档的 query 参数，在 axios 中，通过 params 配置项传递
+    params: {
+      current: params.current || 1,
+      pageSize: params.pageSize || 10,
+      sorter: params.sorter, // 排序字段 => 传"weight_desc" 获取推荐，"不传" 获取最新
+    },
+  })
+}
