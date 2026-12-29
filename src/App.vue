@@ -14,6 +14,9 @@ import HelloWorld from './components/HelloWorld.vue'
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
       </nav>
+
+      <!-- 测试 Vant 全量导入 -->
+      <van-button type="primary">主要按钮</van-button>
     </div>
   </header>
 
