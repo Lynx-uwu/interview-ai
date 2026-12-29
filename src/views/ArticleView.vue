@@ -1,15 +1,17 @@
 <script lang="ts" setup>
-import { showSuccessToast, showToast } from 'vant'
-import { ref } from 'vue'
+import { showConfirmDialog, showSuccessToast, showToast } from 'vant'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import defaultAvatar from '@/assets/default-avatar.png'
 import {
   getArticleDetailAPI,
+  removeArticleAPI,
   updateCollectAPI,
   updateLikeAPI,
   type ArticleRowItem,
 } from '@/apis/article'
+import { getUserInfoAPI } from '@/apis/user'
 import { getAvatarUrl } from '@/utils/avatar'
 
 // 获取页面路由
@@ -29,6 +31,41 @@ const getArticleDetail = async () => {
 }
 
 getArticleDetail()
+
+// 当前登录用户（用于判断是不是本人发布的帖子）
+const username = ref('')
+
+const getUserInfo = async () => {
+  const res = await getUserInfoAPI()
+  username.value = res.data.username
+}
+
+getUserInfo()
+
+// 只有本人发布的帖子才显示编辑/删除
+const isOwner = computed(() => !!article.value && article.value.creator === username.value)
+
+// 编辑帖子
+const goEdit = () => {
+  if (!article.value) return
+  router.push(`/post/edit/${article.value.id}`)
+}
+
+// 删除帖子
+const onDelete = async () => {
+  if (!article.value) return
+  try {
+    await showConfirmDialog({
+      title: '删除帖子',
+      message: '确定要删除这篇帖子吗？删除后不可恢复',
+    })
+  } catch {
+    return
+  }
+  await removeArticleAPI(article.value.id)
+  showSuccessToast('删除成功')
+  router.replace('/home')
+}
 
 // 头像加载失败（例如 http 图片在 https 页面被拦截）时，回退到本地默认头像
 const onAvatarError = (e: Event) => {
@@ -67,7 +104,14 @@ const toggleCollect = async () => {
 
 <template>
   <div class="detail-page">
-    <van-nav-bar left-text="返回" left-arrow @click-left="router.back()" fixed title="面经详情" />
+    <van-nav-bar left-text="返回" left-arrow @click-left="router.back()" fixed title="面经详情">
+      <template #right>
+        <template v-if="isOwner">
+          <span class="nav-btn" @click="goEdit">编辑</span>
+          <span class="nav-btn" @click="onDelete">删除</span>
+        </template>
+      </template>
+    </van-nav-bar>
     <header class="header">
       <h1>{{ article?.stem }}</h1>
       <p>
@@ -117,6 +161,12 @@ const toggleCollect = async () => {
       border-radius: 50%;
       overflow: hidden;
     }
+  }
+
+  .nav-btn {
+    margin-left: 10px;
+    font-size: 14px;
+    color: var(--van-primary-color);
   }
 
   .opt {

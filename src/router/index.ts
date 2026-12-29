@@ -34,6 +34,20 @@ const router = createRouter({
       },
     },
     {
+      path: '/post/create',
+      component: () => import('@/views/PostEditView.vue'), // 写帖子
+      meta: {
+        title: '写帖子',
+      },
+    },
+    {
+      path: '/post/edit/:id',
+      component: () => import('@/views/PostEditView.vue'), // 编辑帖子
+      meta: {
+        title: '编辑帖子',
+      },
+    },
+    {
       path: '/',
       component: () => import('@/views/LayoutView.vue'), // 首页布局容器
       redirect: '/home', // 重定向到首页

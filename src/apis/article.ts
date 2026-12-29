@@ -97,3 +97,28 @@ export const getOptListAPI = (
     },
   })
 }
+
+// 写帖子（创建/编辑）表单数据
+export interface ArticleFormData {
+  stem: string
+  content: string
+}
+
+// 创建面经接口
+export const createArticleAPI = (
+  data: ArticleFormData,
+): Promise<ServiceResponse<{ id: string }>> => {
+  return request.post('/admin/interview/create', data)
+}
+
+// 更新面经接口
+export const updateArticleAPI = (
+  data: ArticleFormData & { id: string },
+): Promise<ServiceResponse<{ total: number }>> => {
+  return request.put('/admin/interview/update', data)
+}
+
+// 删除面经接口
+export const removeArticleAPI = (id: string): Promise<ServiceResponse<{ total: number }>> => {
+  return request.delete('/admin/interview/remove', { data: { id } })
+}

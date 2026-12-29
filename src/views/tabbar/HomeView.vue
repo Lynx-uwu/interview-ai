@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 import ArticleItem from '@/components/ArticleItem.vue'
 import { getArticlesAPI, type ArticleRowItem } from '@/apis/article'
+
+const router = useRouter()
 
 const list = ref<ArticleRowItem[]>([])
 const current = ref(1)
@@ -81,6 +84,11 @@ const changeSorter = async (value: typeof sorter.value) => {
       <!-- 文章列表项 -->
       <ArticleItem v-for="item in list" :key="item.id" :article="item" />
     </van-list>
+
+    <!-- 写帖子 -->
+    <div class="add-btn" @click="router.push('/post/create')">
+      <van-icon name="plus" />
+    </div>
   </div>
 </template>
 
@@ -88,6 +96,23 @@ const changeSorter = async (value: typeof sorter.value) => {
 .home-view {
   margin-bottom: 50px;
   margin-top: 44px;
+
+  .add-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 70px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    background: var(--van-primary-color);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(250, 109, 29, 0.4);
+    z-index: 99;
+  }
 
   .my-nav {
     height: 44px;

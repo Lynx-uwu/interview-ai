@@ -51,6 +51,7 @@ const logout = async () => {
     </van-grid>
 
     <van-cell-group class="mt20">
+      <van-cell title="写帖子" is-link to="/post/create" />
       <van-cell title="推荐分享" is-link />
       <van-cell title="意见反馈" is-link />
       <van-cell title="关于我们" is-link />
