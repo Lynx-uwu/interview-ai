@@ -1,15 +1,29 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { showLoadingToast, showSuccessToast } from 'vant'
+
+import { registerAPI } from '@/apis/user'
 
 const router = useRouter()
 
 const username = ref('')
 const password = ref('')
 
-const onSubmit = () => {
-  console.log('注册表单数据', username.value, password.value)
-  router.push('/login')
+const onSubmit = async () => {
+  // 加载轻提示
+  showLoadingToast({
+    message: '注册中...',
+    forbidClick: true, // 禁用点击
+  })
+  // 调用注册接口
+  const res = await registerAPI({
+    username: username.value,
+    password: password.value,
+  })
+  console.log('注册成功', res)
+  // 成功轻提示
+  showSuccessToast('注册成功')
 }
 </script>
 
