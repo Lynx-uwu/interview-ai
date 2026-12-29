@@ -69,3 +69,31 @@ export const updateLikeAPI = (id: string) => {
 export const updateCollectAPI = (id: string) => {
   return request.post('/h5/interview/opt', { id, optType: OPT_TYPE.COLLECT })
 }
+
+// 收藏/点赞列表查询参数
+export interface OptListParams {
+  optType: number // 操作类型：1点赞 2收藏
+  page?: number
+  pageSize?: number
+}
+
+// 收藏/点赞列表返回数据
+export interface OptListResponse {
+  current: number
+  total: number
+  pageTotal: number
+  rows: ArticleRowItem[]
+}
+
+// 收藏/点赞题目列表查询接口
+export const getOptListAPI = (
+  params: OptListParams,
+): Promise<ServiceResponse<OptListResponse>> => {
+  return request.get('/h5/interview/opt/list', {
+    params: {
+      optType: params.optType,
+      page: params.page || 1,
+      pageSize: params.pageSize || 10,
+    },
+  })
+}

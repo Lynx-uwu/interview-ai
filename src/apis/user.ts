@@ -27,3 +27,23 @@ interface LoginResponse {
 export const loginAPI = (data: RegisterData): Promise<ServiceResponse<LoginResponse>> => {
   return request.post<any, ServiceResponse<LoginResponse>>('/h5/user/login', data)
 }
+
+// 用户信息
+export interface UserInfo {
+  id: string
+  username: string
+  name: string | null
+  avatar: string
+  createdAt: string
+  updatedAt: string
+}
+
+// 获取当前用户信息
+export const getUserInfoAPI = (): Promise<ServiceResponse<UserInfo>> => {
+  return request.get('/h5/user/currentUser')
+}
+
+// 退出登录
+export const logoutAPI = () => {
+  return request.get('/h5/user/logout')
+}
