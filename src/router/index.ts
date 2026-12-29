@@ -1,13 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
-import ArticleView from '@/views/ArticleView.vue'
-import LayoutView from '@/views/LayoutView.vue'
-import LoginView from '@/views/LoginView.vue'
-import RegisterView from '@/views/RegisterView.vue'
-import CollectView from '@/views/tabbar/CollectView.vue'
-import HomeView from '@/views/tabbar/HomeView.vue'
-import LikeView from '@/views/tabbar/LikeView.vue'
-import UserView from '@/views/tabbar/UserView.vue'
 import { getStorageToken } from '@/utils/storage'
 
 declare module 'vue-router' {
@@ -17,58 +9,59 @@ declare module 'vue-router' {
 }
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // 静态网站托管使用 hash 路由模式
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/article/:id',
-      component: ArticleView, // 文章详情页
+      component: () => import('@/views/ArticleView.vue'), // 文章详情页（路由懒加载）
       meta: {
         title: '文章详情',
       },
     },
     {
       path: '/login',
-      component: LoginView, // 登录页
+      component: () => import('@/views/LoginView.vue'), // 登录页
       meta: {
         title: '登录',
       },
     },
     {
       path: '/register',
-      component: RegisterView, // 注册页
+      component: () => import('@/views/RegisterView.vue'), // 注册页
       meta: {
         title: '注册',
       },
     },
     {
       path: '/',
-      component: LayoutView, // 首页布局容器
+      component: () => import('@/views/LayoutView.vue'), // 首页布局容器
       redirect: '/home', // 重定向到首页
       children: [
         {
           path: 'home',
-          component: HomeView, // 首页
+          component: () => import('@/views/tabbar/HomeView.vue'), // 首页
           meta: {
             title: '首页',
           },
         },
         {
           path: 'collect',
-          component: CollectView, // 收藏
+          component: () => import('@/views/tabbar/CollectView.vue'), // 收藏
           meta: {
             title: '收藏',
           },
         },
         {
           path: 'like',
-          component: LikeView, // 喜欢
+          component: () => import('@/views/tabbar/LikeView.vue'), // 喜欢
           meta: {
             title: '喜欢',
           },
         },
         {
           path: 'user',
-          component: UserView, // 我的
+          component: () => import('@/views/tabbar/UserView.vue'), // 我的
           meta: {
             title: '我的',
           },

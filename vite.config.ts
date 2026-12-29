@@ -8,6 +8,8 @@ import { VantResolver } from '@vant/auto-import-resolver'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // 静态托管服务器：资源使用相对引用路径
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
