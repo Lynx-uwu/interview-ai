@@ -10,6 +10,7 @@ import {
   updateLikeAPI,
   type ArticleRowItem,
 } from '@/apis/article'
+import { getAvatarUrl } from '@/utils/avatar'
 
 // 获取页面路由
 const route = useRoute()
@@ -73,7 +74,7 @@ const toggleCollect = async () => {
         {{ article?.createdAt }} | {{ article?.views }} 浏览量 | {{ article?.likeCount }} 点赞数
       </p>
       <p>
-        <img :src="article?.avatar" alt="" @error="onAvatarError" />
+        <img :src="getAvatarUrl(article?.avatar)" alt="" @error="onAvatarError" />
         <span>{{ article?.creator }}</span>
       </p>
     </header>

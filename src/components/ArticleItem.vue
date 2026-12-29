@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router'
 
 import defaultAvatar from '@/assets/default-avatar.png'
 import type { ArticleRowItem } from '@/apis/article'
+import { getAvatarUrl } from '@/utils/avatar'
 
 // 子组件定义 Props 接收数据
 const props = defineProps<{
@@ -29,7 +30,7 @@ const onAvatarError = (e: Event) => {
   <van-cell class="article-item" @click="goDetail">
     <template #title>
       <div class="head">
-        <img :src="article.avatar" alt="" @error="onAvatarError" />
+        <img :src="getAvatarUrl(article.avatar)" alt="" @error="onAvatarError" />
         <div class="con">
           <p class="title van-ellipsis">{{ article.stem }}</p>
           <p class="other">{{ article.creator }} | {{ article.createdAt }}</p>

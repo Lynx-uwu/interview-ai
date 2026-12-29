@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 
 import defaultAvatar from '@/assets/default-avatar.png'
 import { getUserInfoAPI, logoutAPI, type UserInfo } from '@/apis/user'
+import { getAvatarUrl } from '@/utils/avatar'
 import { removeStorageToken } from '@/utils/storage'
 
 const router = useRouter()
@@ -39,7 +40,7 @@ const logout = async () => {
 <template>
   <div class="user-page">
     <div class="user">
-      <img :src="userInfo?.avatar" alt="" @error="onAvatarError" />
+      <img :src="getAvatarUrl(userInfo?.avatar)" alt="" @error="onAvatarError" />
       <h3>{{ userInfo?.username }}</h3>
     </div>
 
