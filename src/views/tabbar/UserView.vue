@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import defaultAvatar from '@/assets/default-avatar.png'
 import { getUserInfoAPI, logoutAPI, type UserInfo } from '@/apis/user'
 import { removeStorageToken } from '@/utils/storage'
 
@@ -17,6 +18,14 @@ const getUserInfo = async () => {
 
 getUserInfo()
 
+// 头像加载失败（例如 http 图片在 https 页面被拦截）时，回退到本地默认头像
+const onAvatarError = (e: Event) => {
+  const img = e.target as HTMLImageElement
+  if (img.dataset.fallback) return
+  img.dataset.fallback = '1'
+  img.src = defaultAvatar
+}
+
 // 退出登录
 const logout = async () => {
   await logoutAPI()
@@ -30,7 +39,7 @@ const logout = async () => {
 <template>
   <div class="user-page">
     <div class="user">
-      <img :src="userInfo?.avatar" alt="" />
+      <img :src="userInfo?.avatar" alt="" @error="onAvatarError" />
       <h3>{{ userInfo?.username }}</h3>
     </div>
 

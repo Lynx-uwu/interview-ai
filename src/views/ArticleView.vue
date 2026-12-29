@@ -3,6 +3,7 @@ import { showSuccessToast, showToast } from 'vant'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import defaultAvatar from '@/assets/default-avatar.png'
 import {
   getArticleDetailAPI,
   updateCollectAPI,
@@ -27,6 +28,14 @@ const getArticleDetail = async () => {
 }
 
 getArticleDetail()
+
+// 头像加载失败（例如 http 图片在 https 页面被拦截）时，回退到本地默认头像
+const onAvatarError = (e: Event) => {
+  const img = e.target as HTMLImageElement
+  if (img.dataset.fallback) return
+  img.dataset.fallback = '1'
+  img.src = defaultAvatar
+}
 
 // 点赞 / 取消点赞
 const toggleLike = async () => {
@@ -64,7 +73,7 @@ const toggleCollect = async () => {
         {{ article?.createdAt }} | {{ article?.views }} 浏览量 | {{ article?.likeCount }} 点赞数
       </p>
       <p>
-        <img :src="article?.avatar" alt="" />
+        <img :src="article?.avatar" alt="" @error="onAvatarError" />
         <span>{{ article?.creator }}</span>
       </p>
     </header>
