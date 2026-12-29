@@ -8,6 +8,13 @@ import CollectView from '@/views/tabbar/CollectView.vue'
 import HomeView from '@/views/tabbar/HomeView.vue'
 import LikeView from '@/views/tabbar/LikeView.vue'
 import UserView from '@/views/tabbar/UserView.vue'
+import { getStorageToken } from '@/utils/storage'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+  }
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -15,14 +22,23 @@ const router = createRouter({
     {
       path: '/article/:id',
       component: ArticleView, // 文章详情页
+      meta: {
+        title: '文章详情',
+      },
     },
     {
       path: '/login',
       component: LoginView, // 登录页
+      meta: {
+        title: '登录',
+      },
     },
     {
       path: '/register',
       component: RegisterView, // 注册页
+      meta: {
+        title: '注册',
+      },
     },
     {
       path: '/',
@@ -32,22 +48,59 @@ const router = createRouter({
         {
           path: 'home',
           component: HomeView, // 首页
+          meta: {
+            title: '首页',
+          },
         },
         {
           path: 'collect',
           component: CollectView, // 收藏
+          meta: {
+            title: '收藏',
+          },
         },
         {
           path: 'like',
           component: LikeView, // 喜欢
+          meta: {
+            title: '喜欢',
+          },
         },
         {
           path: 'user',
           component: UserView, // 我的
+          meta: {
+            title: '我的',
+          },
         },
       ],
     },
   ],
+})
+
+// 路由白名单
+const whiteList = ['/login', '/register']
+
+// 路由守卫 - beforeEach 前置导航守卫
+router.beforeEach((to) => {
+  // 如有路由中有标题信息
+  if (to.meta.title) {
+    // 设置页面标题为：标题名称 | 网站名称
+    document.title = to.meta.title + ' | 面经'
+  }
+  // 路由鉴权
+  const token = getStorageToken()
+  // 是否有 token
+  if (token) {
+    return true // 有 token 放行跳转到 to.path
+  } else {
+    // 判断是否为白名单
+    if (whiteList.includes(to.path)) {
+      return true // 白名单也放行
+    } else {
+      return '/login' // 重定向到登录页
+    }
+  }
 })
 
 export default router
