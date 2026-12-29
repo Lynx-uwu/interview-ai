@@ -1,14 +1,23 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
+
 import type { ArticleRowItem } from '@/apis/article'
 
 // 子组件定义 Props 接收数据
-defineProps<{
+const props = defineProps<{
   article: ArticleRowItem
 }>()
+
+const router = useRouter()
+
+// 点击文章列表项，跳转到详情页
+const goDetail = () => {
+  router.push(`/article/${props.article.id}`)
+}
 </script>
 
 <template>
-  <van-cell class="article-item">
+  <van-cell class="article-item" @click="goDetail">
     <template #title>
       <div class="head">
         <img :src="article.avatar" alt="" />

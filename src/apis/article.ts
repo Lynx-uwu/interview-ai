@@ -46,3 +46,26 @@ export const getArticlesAPI = (
     },
   })
 }
+
+// 获取面经详情接口
+export const getArticleDetailAPI = (id: string): Promise<ServiceResponse<ArticleRowItem>> => {
+  return request.get('/h5/interview/show', {
+    params: { id },
+  })
+}
+
+// 操作类型：点赞 / 收藏
+const OPT_TYPE = {
+  LIKE: 1, // 点赞
+  COLLECT: 2, // 收藏
+}
+
+// 点赞/取消点赞接口
+export const updateLikeAPI = (id: string) => {
+  return request.post('/h5/interview/opt', { id, optType: OPT_TYPE.LIKE })
+}
+
+// 收藏/取消收藏接口
+export const updateCollectAPI = (id: string) => {
+  return request.post('/h5/interview/opt', { id, optType: OPT_TYPE.COLLECT })
+}
